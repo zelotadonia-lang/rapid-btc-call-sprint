@@ -16,6 +16,10 @@ ENTRY = (
 
 
 def main():
+    # Gate: the entry must be one clean line, 1-160 characters, no trailing newline.
+    assert 1 <= len(ENTRY) <= 160, "entry must be 1-160 characters"
+    assert "\n" not in ENTRY, "entry must be a single line"
+    assert not ENTRY.endswith("\n"), "entry must not end with a newline"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
